@@ -197,7 +197,9 @@ private extension HomeViewModel {
         let previousValue = portfolioCoins
             .map { $0.currentHoldingsValue / (1 + ($0.priceChangePercentage24H ?? 0) / 100) }
             .reduce(0, +)
-        let percentageChange = ((portfolioValue - previousValue) / previousValue) * 100
+        let percentageChange: Double? = previousValue > 0
+            ? ((portfolioValue - previousValue) / previousValue) * 100
+            : nil
         let portfolio = Statistic(
             title: LocalizationKey.portfolioValue.localizedString,
             value: portfolioValue.asCurrencyWithAbbreviations(),
